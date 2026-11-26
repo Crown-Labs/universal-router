@@ -44,7 +44,7 @@ Make loads this repository's `.env` automatically. Set `RPC_BASE_SEPOLIA_FORK_UR
 Simulate first:
 
 ```sh
-make deploy chain=base-sepolia sender=<deployer-address>
+make deploy chain=base-sepolia sender="$(cast wallet address --account deployer)"
 ```
 
 Broadcast only when ready:
@@ -63,13 +63,11 @@ Pass that address as `universalRouter` to SOR/SDK, with a Unix `deadline`. Appro
 
 ## Release order
 
-1. Build/test/pack the six SDKs in `../sdks`.
-2. Build/test SOR and run its local fork execution check.
-3. Publish SDK packages, then the SOR npm package.
-4. Deploy this contract and run the check above.
-5. Configure the new router address in the consuming application.
-
-Steps 3 and 4 are independent; both must be complete before an application uses the Permit2 integration. Direct KittycornRouter execution is already supported without deploying this wrapper.
+1. Point the deployment scripts at the confirmed Kittycorn Bank proxy and action router in `script/kittycorn/BaseSepolia.sol`.
+2. Deploy the Universal Router and run `make deploy-check` on its confirmed address.
+3. Update the Base Sepolia registry in the SDK, then build, test and publish the six packages.
+4. Update SOR's SDK dependencies and test quote and execution on a Base Sepolia fork before releasing SOR.
+5. Update the application's dependencies and Base Sepolia addresses, including the confirmed Universal Router.
 
 ## Maintenance scope
 
