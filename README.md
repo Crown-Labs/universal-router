@@ -44,7 +44,7 @@ Make loads this repository's `.env` automatically. Set `RPC_BASE_SEPOLIA_FORK_UR
 Simulate first:
 
 ```sh
-make deploy chain=base-sepolia sender=0xfff0BF131DAEa9bA4e97829D2d3043aaef3213ff
+make deploy chain=base-sepolia sender=<deployer-address>
 ```
 
 Broadcast only when ready:

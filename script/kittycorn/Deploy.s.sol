@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.24;
 
+import {BaseSepolia} from './BaseSepolia.sol';
 import {Script} from 'forge-std/Script.sol';
 import {console2} from 'forge-std/console2.sol';
-import {KittycornUniversalRouter} from 'contracts/KittycornUniversalRouter.sol';
+import {KittycornUniversalRouter, IKittycornActionRouter} from 'contracts/KittycornUniversalRouter.sol';
 import {RouterParameters} from 'contracts/types/RouterParameters.sol';
 
 /// @notice Deploy the current Kittycorn integration on Base Sepolia; forge simulates unless --broadcast is supplied.
@@ -19,13 +20,14 @@ contract DeployKittycorn is Script {
             v3Factory: 0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24,
             pairInitCodeHash: 0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f,
             poolInitCodeHash: 0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54,
-            v4PoolManager: 0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408,
+            v4PoolManager: BaseSepolia.POOL_MANAGER,
             permissionsAdapterFactory: address(0),
             v3NFTPositionManager: 0x27F971cb582BF9E50F397e4d29a5C7A34f11faA2,
             v4PositionManager: 0x4B2C77d209D3405F41a037Ec6c77F7F5b8e2ca80,
             spokePool: address(0)
         });
-        address actionRouter = 0x137a906E06EC20808c8F156F9024196427429220;
+        address actionRouter = BaseSepolia.ROUTER;
+        require(IKittycornActionRouter(actionRouter).bank() == BaseSepolia.BANK, 'BANK_MISMATCH');
         vm.startBroadcast();
         router = new KittycornUniversalRouter(params, actionRouter);
         vm.stopBroadcast();
