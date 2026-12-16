@@ -61,6 +61,19 @@ make deploy-check chain=base-sepolia router=<new-universal-router-address>
 
 Pass that address as `universalRouter` to SOR/SDK, with a Unix `deadline`. Approve the underlying token to Permit2, then approve this router as the spender through Permit2. The SDK does not reuse old Kittycorn Universal Router addresses.
 
+### On a Kittycorn fork of Base
+
+A fork made by `anvil-fork` has its own Kittycorn deployment and needs its own Universal Router. The router and the
+Bank are read from that deployment's manifest, and the command refuses an endpoint that is not a fork's door.
+
+```sh
+make deploy chain=anvil-fork rpc=http://<fork host>:8545 manifest=../anvil-fork/outside/deployment.json sender="$(cast wallet address --account deployer)"
+make deploy chain=anvil-fork rpc=http://<fork host>:8545 manifest=../anvil-fork/outside/deployment.json broadcast=true wallet=deployer
+```
+
+Deploy it right after the fork's Kittycorn deployment, with the same account: the address follows from that account's
+transaction count, so a fork that is reset and deployed again in the same order gets the same address.
+
 ## Release order
 
 1. Point the deployment scripts at the confirmed Kittycorn Bank proxy and action router in `script/kittycorn/BaseSepolia.sol`.
