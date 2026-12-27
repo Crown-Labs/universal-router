@@ -3,8 +3,8 @@ pragma solidity ^0.8.24;
 
 /// @notice Integration targets for the confirmed Base Sepolia Kittycorn deployment.
 library BaseSepolia {
-    address internal constant ROUTER = 0xdb9214c562C2a17DaAA2C067EE2eecEDa3BDa02c;
-    address internal constant BANK = 0x1c9aB81d9794af36Bb6Da634ff8524f4EA7445F6;
+    address internal constant ROUTER = 0x2dA7cF7dbfd696c5109d1a40Df7aC84d9547DA71;
+    address internal constant BANK = 0xadd7E12272aAcd9a93e976AA052641738E95c49E;
     address internal constant POOL_MANAGER = 0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408;
 }
 
